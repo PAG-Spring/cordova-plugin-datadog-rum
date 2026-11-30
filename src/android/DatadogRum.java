@@ -152,7 +152,8 @@ public class DatadogRum extends CordovaPlugin {
                     new Configuration.Builder(
                             clientToken,
                             env,
-                            ""
+                            "",
+                            service
                     )
                     .useSite(parseSite(site))
                     .build();
