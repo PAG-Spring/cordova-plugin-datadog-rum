@@ -83,7 +83,9 @@ var DatadogRum = {
                 if (!nc ||
                     nc.started !== true ||
                     !nc.applicationId ||
-                    !nc.clientToken) {
+                    !nc.clientToken ||
+                    nc.applicationId === '00000000-aaaa-0000-aaaa-000000000000' ||
+                    nc.clientToken === 'empty') {
                     return false;
                 }
 
