@@ -11,9 +11,9 @@
        "NOT_SET" means: do not start the native SDK. -->
   <preference name="DD_APPLICATION_ID" default="NOT_SET"/>
   <preference name="DD_CLIENT_TOKEN" default="NOT_SET"/>
-  <preference name="DD_ENV" default="dev"/>
-  <preference name="DD_SERVICE" default="outsystems-app"/>
-  <preference name="DD_SITE" default="EU1"/>
+  <preference name="DD_ENV" default="NOT_SET"/>
+  <preference name="DD_SERVICE" default="NOT_SET"/>
+  <preference name="DD_SITE" default="NOT_SET"/>
   <preference name="DD_SESSION_SAMPLE_RATE" default="100"/>
   <preference name="DD_REPLAY_SAMPLE_RATE" default="20"/>
   <!-- Comma separated hostnames the WebView is allowed to forward events from -->
