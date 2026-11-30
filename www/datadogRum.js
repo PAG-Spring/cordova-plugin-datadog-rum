@@ -20,9 +20,7 @@ var SITE_MAP = {
 
 var initPromise = null;
 var initialized = false;
-
 var blockTimers = {};
-
 
 /* ---------- helpers ---------- */
 
@@ -63,7 +61,7 @@ var DatadogRum = {
 
     /* ---------- initialization ---------- */
 
-    init: function (options) {
+    init: function () {
 
         if (initialized) {
             return Promise.resolve(true);
@@ -72,8 +70,6 @@ var DatadogRum = {
         if (initPromise) {
             return initPromise;
         }
-
-        options = options || {};
 
         initPromise = native('getConfig')
             .then(function (nc) {
@@ -111,29 +107,6 @@ var DatadogRum = {
                     trackLongTasks: true,
                     defaultPrivacyLevel: 'mask'
                 };
-
-                /* Optional runtime configuration.
-                 * Native credentials remain authoritative.
-                 */
-
-                var allowedOverrides = [
-                    'version',
-                    'defaultPrivacyLevel',
-                    'allowedTracingUrls',
-                    'trackUserInteractions',
-                    'trackResources',
-                    'trackLongTasks'
-                ];
-
-                allowedOverrides.forEach(function (key) {
-
-                    if (options[key] !== undefined &&
-                        options[key] !== null &&
-                        options[key] !== '') {
-
-                        cfg[key] = options[key];
-                    }
-                });
 
                 sdk.init(cfg);
 
