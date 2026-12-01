@@ -171,8 +171,7 @@ var DatadogRum = {
             }
         });
 
-        return native('setTrackingConsent', [consent])
-            .catch(function () {});
+        return native('setTrackingConsent', [consent]);
     },
 
 
